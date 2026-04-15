@@ -115,9 +115,22 @@ function App() {
 
   const handleCheckout = () => {
       // Capture all URL parameters (UTMs and others)
-      const currentParams = window.location.search;
+      let currentParams = window.location.search;
       
-      if (currentParams) {
+      // If Utmify is present, it might have more up-to-date or persisted UTMs
+      if ((window as any).utmify && typeof (window as any).utmify.getUtms === 'function') {
+          const utms = (window as any).utmify.getUtms();
+          if (utms) {
+              const searchParams = new URLSearchParams(currentParams);
+              const utmParams = new URLSearchParams(utms);
+              utmParams.forEach((value, key) => {
+                  searchParams.set(key, value);
+              });
+              currentParams = '?' + searchParams.toString();
+          }
+      }
+      
+      if (currentParams && currentParams !== '?') {
           // Check if CHECKOUT_URL already has parameters
           const separator = CHECKOUT_URL.includes('?') ? '&' : '?';
           // Remove the leading '?' from currentParams if it exists

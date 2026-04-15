@@ -5,27 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Avaliação de Saúde Masculina</title>
     
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CRPNS5EHC8"></script>
+    <!-- Utmify Tracking System -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-CRPNS5EHC8');
-    </script>
-    
-    <!-- Utmify Pixel Tracking -->
-    <script>
-      window.pixelId = "69c047f705144e8c61b4ad7b";
+      window.pixelId = "69df973752b1e88b266c06c9";
       var a = document.createElement("script");
       a.setAttribute("async", "");
       a.setAttribute("defer", "");
       a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
       document.head.appendChild(a);
     </script>
-    
-    <!-- Utmify UTM Script -->
     <script
       src="https://cdn.utmify.com.br/scripts/utms/latest.js"
       data-utmify-prevent-xcod-sck
@@ -33,33 +21,6 @@
       async
       defer
     ></script>
-
-    <script>
-      // UTM Persistence Script for all checkout links
-      window.addEventListener('load', () => {
-        const currentParams = new URLSearchParams(window.location.search);
-        if (currentParams.toString()) {
-          const updateLinks = () => {
-            const checkoutLinks = document.querySelectorAll('a[href*="pay.cakto.com.br"]');
-            checkoutLinks.forEach(link => {
-              try {
-                const url = new URL(link.href);
-                currentParams.forEach((value, key) => {
-                  url.searchParams.set(key, value);
-                });
-                link.href = url.toString();
-              } catch (e) {
-                console.error("Error updating link:", e);
-              }
-            });
-          };
-          updateLinks();
-          // Also observe for dynamic links
-          const observer = new MutationObserver(updateLinks);
-          observer.observe(document.body, { childList: true, subtree: true });
-        }
-      });
-    </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
